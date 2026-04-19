@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Plan 21K - Hija (6 Meses Completos)</title>
+    <link rel="apple-touch-icon" href="https://cdn-icons-png.flaticon.com/512/3843/3843111.png">
+    <style>
+        :root { --primary: #e91e63; --secondary: #3498db; --dark: #2c3e50; --bg: #fff5f8; }
+        body { font-family: 'Segoe UI', sans-serif; background: var(--bg); margin: 0; padding: 10px; }
+        .container { max-width: 850px; margin: auto; background: white; border-radius: 15px; box-shadow: 0 4px 20px rgba(0,0,0,0.1); overflow: hidden; }
+        .header { background: var(--dark); color: white; padding: 20px; text-align: center; }
+        .zona-info { display: flex; justify-content: space-around; background: #34495e; color: white; padding: 10px; font-size: 0.85em; flex-wrap: wrap; }
+        .z-tag { padding: 2px 6px; border-radius: 4px; font-weight: bold; margin-right: 5px; }
+        .z1 { background: #95a5a6; } .z2 { background: #27ae60; } .z3 { background: #f1c40f; color: #333; }
+        .tabs { display: flex; background: #fff; border-bottom: 2px solid #ddd; }
+        .tab { flex: 1; padding: 15px; text-align: center; cursor: pointer; font-weight: bold; }
+        .tab.active { border-bottom: 4px solid var(--primary); color: var(--primary); }
+        .content { display: none; padding: 20px; }
+        .content.active { display: block; }
+        .dia-card { background: #fff; border: 1px solid #eee; padding: 15px; margin-bottom: 10px; border-radius: 8px; border-left: 5px solid var(--primary); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; }
+        .detalle-extra { width: 100%; background: #fdf2f5; border: 1px dashed #e91e63; padding: 10px; margin-top: 10px; border-radius: 5px; font-size: 0.85em; color: #ad1457; line-height: 1.4; }
+        .btn-check { background: var(--primary); color: white; border: none; padding: 10px 15px; border-radius: 5px; cursor: pointer; font-weight: bold; }
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        th, td { border: 1px solid #ddd; padding: 10px; text-align: left; }
+        .contenedor-borrado { margin-top: 30px; text-align: center; border-top: 1px solid #eee; padding-top: 20px; }
+        .btn-rojo { color: #e74c3c; background: none; border: 1px solid #e74c3c; padding: 10px; border-radius: 5px; cursor: pointer; width: 100%; font-weight: bold; }
+        .confirmar-box { display: none; background: #f9ebeb; padding: 15px; border-radius: 8px; border: 1px solid #e74c3c; }
+        .btn-si { background: #e74c3c; color: white; border: none; padding: 8px 15px; border-radius: 4px; cursor: pointer; font-weight: bold; margin-right: 10px; }
+        .btn-no { background: #95a5a6; color: white; border: none; padding: 8px 15px; border-radius: 4px; cursor: pointer; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header">
+        <h1>Plan 21K: Hija (6 Meses)</h1>
+        <p>Especial 25 años | De Cero a Media Maratón</p>
+    </div>
+
+    <div class="zona-info">
+        <span><span class="z-tag z1">Z1</span> <130 ppm</span>
+        <span><span class="z-tag z2">Z2</span> 131-150 ppm</span>
+        <span><span class="z-tag z3">Z3</span> 151-170 ppm</span>
+    </div>
+
+    <div style="padding: 15px; background: #eee; display: flex; gap: 10px; border-bottom: 1px solid #ddd;">
+        <select id="mesSel" onchange="actualizarTodo()" style="flex:1; padding:10px; border-radius: 5px;">
+            <option value="1">Mes 1: Iniciación (Paseo/CACO)</option>
+            <option value="2">Mes 2: Consolidación CACO</option>
+            <option value="3">Mes 3: Trote Continuo (5-7km)</option>
+            <option value="4">Mes 4: Fondo (10km)</option>
+            <option value="5">Mes 5: Resistencia (15km)</option>
+            <option value="6">Mes 6: Objetivo 21km</option>
+        </select>
+        <select id="semSel" onchange="actualizarTodo()" style="flex:1; padding:10px; border-radius: 5px;">
+            <option value="1">Semana 1</option><option value="2">Semana 2</option>
+            <option value="3">Semana 3</option><option value="4">Semana 4 (Descanso)</option>
+        </select>
+    </div>
+
+    <div class="tabs">
+        <div class="tab active" onclick="cambiarTab('entreno')">Entrenamiento</div>
+        <div class="tab" onclick="cambiarTab('progreso')">Historial</div>
+    </div>
+
+    <div id="entreno" class="content active"><div id="lista-ejercicios"></div></div>
+    
+    <div id="progreso" class="content">
+        <div style="display:flex; gap:10px; margin-bottom:20px;">
+            <input type="number" id="pesoIn" placeholder="Peso (kg)" style="padding:10px; flex:1">
+            <button onclick="guardarPesoManual()" style="background:var(--secondary); color:white; border:none; padding:10px; border-radius:5px;">Guardar</button>
+        </div>
+        <table id="tablaLog">
+            <thead><tr style="background:#eee"><th>Fecha</th><th>Actividad</th></tr></thead>
+            <tbody></tbody>
+        </table>
+        <div class="contenedor-borrado">
+            <button id="btnBorrarInicial" class="btn-rojo" onclick="mostrarConfirmacion()">Borrar Todo</button>
+            <div id="boxConfirmar" class="confirmar-box">
+                <p>¿Borrar historial?</p>
+                <button class="btn-si" onclick="borrarHistorialReal()">Sí</button>
+                <button class="btn-no" onclick="ocultarConfirmacion()">No</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    const textoFuerzaDetalle = `<strong>Fuerza:</strong> 10 Sentadillas, 10 Zancadas, 20s Plancha (x2).`;
+
+    const datosPlan = {
+        1: { // MES 1: ADAPTACIÓN
+            1: [["LUN: Paseo 20'","z1"],["MAR: Fuerza","z1"],["MIE: Paseo 25'","z1"],["JUE: Descanso","z1"],["VIE: Paseo 20'","z1"],["SAB: Paseo 40'","z1"],["DOM: Descanso","z1"]],
+            2: [["LUN: CACO 5x(4'C/1'T)","z2"],["MAR: Fuerza","z1"],["MIE: Paseo 30'","z1"],["JUE: Descanso","z1"],["VIE: CACO 5x(4'C/1'T)","z2"],["SAB: Paseo 45'","z1"],["DOM: Descanso","z1"]],
+            3: [["LUN: CACO 6x(4'C/1'T)","z2"],["MAR: Fuerza","z1"],["MIE: Paseo 35'","z1"],["JUE: Descanso","z1"],["VIE: CACO 6x(4'C/1'T)","z2"],["SAB: Paseo 50'","z1"],["DOM: Descanso","z1"]],
+            4: [["LUN: Paseo 15'","z1"],["MAR: Descanso","z1"],["MIE: Paseo 15'","z1"],["JUE: Descanso","z1"],["VIE: Descanso","z1"],["SAB: Paseo 30'","z1"],["DOM: Descanso","z1"]]
+        },
+        2: { // MES 2: PROGRESIÓN CACO
+            1: [["LUN: CACO 6x(3'C/2'T)","z2"],["MAR: Fuerza","z1"],["MIE: Paseo 30'","z1"],["JUE: Descanso","z1"],["VIE: CACO 6x(3'C/2'T)","z2"],["SAB: CACO 40'","z2"],["DOM: Descanso","z1"]],
+            2: [["LUN: CACO 8x(3'C/2'T)","z2"],["MAR: Fuerza","z1"],["MIE: Paseo 35'","z1"],["JUE: Descanso","z1"],["VIE: CACO 8x(3'C/2'T)","z2"],["SAB: CACO 50'","z2"],["DOM: Descanso","z1"]],
+            3: [["LUN: CACO 6x(2'C/3'T)","z2"],["MAR: Fuerza","z1"],["MIE: Paseo 40'","z1"],["JUE: Descanso","z1"],["VIE: CACO 6x(2'C/3'T)","z2"],["SAB: CACO 60'","z2"],["DOM: Descanso","z1"]],
+            4: [["LUN: Paseo 20'","z1"],["MAR: Descanso","z1"],["MIE: Paseo 20'","z1"],["JUE: Descanso","z1"],["VIE: Descanso","z1"],["SAB: Paseo 40'","z1"],["DOM: Descanso","z1"]]
+        },
+        3: { // MES 3: TROTE CONTINUO
+            1: [["LUN: Trote 15' sin parar","z2"],["MAR: Fuerza","z1"],["MIE: CACO (2'C/3'T) x 6","z2"],["JUE: Descanso","z1"],["VIE: Trote 15'","z2"],["SAB: Trote 5km","z2"],["DOM: Descanso","z1"]],
+            2: [["LUN: Trote 20'","z2"],["MAR: Fuerza","z1"],["MIE: Trote 15'","z2"],["JUE: Descanso","z1"],["VIE: Trote 20'","z2"],["SAB: Trote 6km","z2"],["DOM: Descanso","z1"]],
+            3: [["LUN: Trote 25'","z2"],["MAR: Fuerza","z1"],["MIE: Trote 20'","z2"],["JUE: Descanso","z1"],["VIE: Trote 25'","z2"],["SAB: Trote 7km","z2"],["DOM: Descanso","z1"]],
+            4: [["LUN: Trote 15'","z1"],["MAR: Descanso","z1"],["MIE: Paseo 20'","z1"],["JUE: Descanso","z1"],["VIE: Descanso","z1"],["SAB: Trote 4km","z1"],["DOM: Descanso","z1"]]
+        },
+        4: { // MES 4: FONDO
+            1: [["LUN: Trote 30'","z2"],["MAR: Fuerza","z1"],["MIE: Trote 20'","z2"],["JUE: Trote 20'","z2"],["VIE: Descanso","z1"],["SAB: Trote 8km","z2"],["DOM: Descanso","z1"]],
+            2: [["LUN: Trote 35'","z2"],["MAR: Fuerza","z1"],["MIE: Trote 25'","z2"],["JUE: Trote 20'","z2"],["VIE: Descanso","z1"],["SAB: Trote 10km","z2"],["DOM: Descanso","z1"]],
+            3: [["LUN: Trote 40'","z2"],["MAR: Fuerza","z1"],["MIE: Trote 30'","z2"],["JUE: Trote 25'","z2"],["VIE: Descanso","z1"],["SAB: Trote 12km","z2"],["DOM: Descanso","z1"]],
+            4: [["LUN: Trote 20'","z1"],["MAR: Descanso","z1"],["MIE: Trote 20'","z1"],["JUE: Descanso","z1"],["VIE: Descanso","z1"],["SAB: Trote 6km","z1"],["DOM: Descanso","z1"]]
+        },
+        5: { // MES 5: RESISTENCIA
+            1: [["LUN: Trote 45'","z2"],["MAR: Fuerza","z1"],["MIE: Trote 30'","z2"],["JUE: Trote 30'","z2"],["VIE: Descanso","z1"],["SAB: Trote 14km","z2"],["DOM: Descanso","z1"]],
+            2: [["LUN: Trote 50'","z2"],["MAR: Fuerza","z1"],["MIE: Trote 35'","z2"],["JUE: Trote 35'","z2"],["VIE: Descanso","z1"],["SAB: Trote 16km","z2"],["DOM: Descanso","z1"]],
+            3: [["LUN: Trote 55'","z2"],["MAR: Fuerza","z1"],["MIE: Trote 40'","z2"],["JUE: Trote 40'","z2"],["VIE: Descanso","z1"],["SAB: Trote 18km","z2"],["DOM: Descanso","z1"]],
+            4: [["LUN: Trote 30'","z1"],["MAR: Descanso","z1"],["MIE: Trote 30'","z1"],["JUE: Descanso","z1"],["VIE: Descanso","z1"],["SAB: Trote 8km","z1"],["DOM: Descanso","z1"]]
+        },
+        6: { // MES 6: OBJETIVO
+            1: [["LUN: Trote 45'","z2"],["MAR: Fuerza","z1"],["MIE: Trote 30'","z2"],["JUE: Trote 30'","z2"],["VIE: Descanso","z1"],["SAB: Trote 15km","z2"],["DOM: Descanso","z1"]],
+            2: [["LUN: Trote 40'","z2"],["MAR: Fuerza","z1"],["MIE: Trote 20'","z2"],["JUE: Trote 20'","z2"],["VIE: Descanso","z1"],["SAB: Trote 10km","z2"],["DOM: Descanso","z1"]],
+            3: [["LUN: Trote 20'","z1"],["MAR: Descanso","z1"],["MIE: Trote 15'","z1"],["JUE: Descanso","z1"],["VIE: Descanso","z1"],["SAB: Paseo 20'","z1"],["DOM: 🏁 MEDIA MARATÓN","z2"]],
+            4: [["LUN: Descanso","z1"],["MAR: Paseo","z1"],["MIE: Descanso","z1"],["JUE: Descanso","z1"],["VIE: Descanso","z1"],["SAB: Descanso","z1"],["DOM: RECUPERACIÓN","z1"]]
+        }
+    };
+
+    function cambiarTab(id) {
+        document.querySelectorAll('.content').forEach(c => c.classList.remove('active'));
+        document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+        document.getElementById(id).classList.add('active');
+        event.currentTarget.classList.add('active');
+    }
+
+    function actualizarTodo() { renderSemana(); }
+
+    function renderSemana() {
+        const m = document.getElementById('mesSel').value;
+        const s = document.getElementById('semSel').value;
+        const contenedor = document.getElementById('lista-ejercicios');
+        const entrenos = datosPlan[m][s] || [];
+        contenedor.innerHTML = "";
+        entrenos.forEach((ex, index) => {
+            const div = document.createElement('div');
+            div.className = "dia-card";
+            const esFuerza = ex[0].toLowerCase().includes("fuerza");
+            div.innerHTML = `<div style="flex: 1;"><span class="z-tag ${ex[1]}">${ex[1].toUpperCase()}</span><strong>${ex[0]}</strong>${esFuerza ? `<div class="detalle-extra">${textoFuerzaDetalle}</div>` : ''}</div><button class="btn-check" id="btn-${m}-${s}-${index}">✓</button>`;
+            contenedor.appendChild(div);
+            const btn = document.getElementById(`btn-${m}-${s}-${index}`);
+            if(btn) btn.onclick = function() { registrarDato("Hecho: " + ex[0]); this.innerText = "OK"; this.disabled = true; };
+        });
+    }
+
+    function registrarDato(texto) {
+        let h = JSON.parse(localStorage.getItem('hist_hija_6meses') || '[]');
+        h.push({ fecha: new Date().toLocaleDateString(), dato: texto });
+        localStorage.setItem('hist_hija_6meses', JSON.stringify(h));
+        actualizarTabla();
+    }
+
+    function guardarPesoManual() {
+        const p = document.getElementById('pesoIn').value;
+        if(p) { registrarDato("Peso: " + p + " kg"); document.getElementById('pesoIn').value = ""; }
+    }
+
+    function actualizarTabla() {
+        const h = JSON.parse(localStorage.getItem('hist_hija_6meses') || '[]');
+        document.querySelector('#tablaLog tbody').innerHTML = h.reverse().map(i => `<tr><td>${i.fecha}</td><td>${i.dato}</td></tr>`).join('');
+    }
+
+    function mostrarConfirmacion() { document.getElementById('btnBorrarInicial').style.display = 'none'; document.getElementById('boxConfirmar').style.display = 'block'; }
+    function ocultarConfirmacion() { document.getElementById('btnBorrarInicial').style.display = 'block'; document.getElementById('boxConfirmar').style.display = 'none'; }
+    function borrarHistorialReal() { localStorage.removeItem('hist_hija_6meses'); actualizarTabla(); ocultarConfirmacion(); }
+
+    actualizarTodo(); actualizarTabla();
+</script>
+</body>
+</html>
